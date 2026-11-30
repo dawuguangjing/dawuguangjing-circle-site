@@ -469,15 +469,15 @@ html[data-theme='dark'] .header-x-link:hover {
 }
 /* X は塗りで主導線、Ci-en はアウトラインで補助 */
 .footer-follow-btn--x {
-  background: var(--footer-text-bright);
-  border-color: var(--footer-text-bright);
-  color: #000;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-on-dark);
   font-weight: 600;
 }
 .footer-follow-btn--x:hover {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(255, 255, 255, 0.85);
-  color: #000;
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: var(--text-on-dark);
 }
 .footer-follow-btn--cien:hover {
   border-color: var(--accent);
