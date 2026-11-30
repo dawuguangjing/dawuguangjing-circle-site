@@ -6,6 +6,7 @@ import GalleryCard from '../components/GalleryCard.astro';
 import HeroBanner from '../components/HeroBanner.astro';
 import DualHero from '../components/DualHero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
+import FollowX from '../components/FollowX.astro';
 import { getCollection } from 'astro:content';
 import { withBase } from '../utils/withBase';
 import {
@@ -203,6 +204,12 @@ const websiteSchema = buildWebSiteSchema(Astro.site?.toString());
             </span>
           </a>
         </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-label="公式Xのフォロー">
+      <div data-anim>
+        <FollowX location="home" />
       </div>
     </section>
   </div>

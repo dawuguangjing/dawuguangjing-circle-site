@@ -14,7 +14,7 @@
 #   - releaseDate を COMING_SOON_YEAR(=2099) 以降にする
 #       → 一覧/詳細で「発売日未定」、トップで「次回作を追う（近日公開）」に
 #   - platformLinks を空 {} にする
-#       → サイドバーが「販売情報は後日公開予定」＋Ci-en/開発ログ導線に
+#       → サイドバーが「販売情報は後日公開予定」＋X（主）/開発ログ/Ci-en（補助）導線に
 #   - volume.cgCount を 0 にする → 仕様表の CG 枚数が「後日公開」に
 #   - earlyAccess.enabled: true → サイドバーに「先行体験版」DLを表示
 #

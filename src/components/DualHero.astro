@@ -7,6 +7,7 @@ import { getStoreLinks } from '../utils/types';
 import TunaTank from './TunaTank.astro';
 import StoreButtonGroup from './StoreButtonGroup.astro';
 import TrialLinks from './TrialLinks.astro';
+import XIcon from './XIcon.astro';
 
 interface Props {
   releasedWork: CollectionEntry<'works'>;
@@ -121,20 +122,32 @@ const isUpcoming = sw.data.releaseDate.getFullYear() >= COMING_SOON_YEAR;
               詳細・進捗を見る
             </a>
             <a
-              class="button button--cien"
+              class="button button--x"
+              href={EXTERNAL_LINKS.x}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ga-event="x_follow_click"
+              data-ga-location="dual_hero_upcoming"
+            >
+              <XIcon size={16} />X で続報を受け取る
+            </a>
+          </div>
+
+          <div class="hero-banner-sub">
+            <a class="hero-banner-detail-link" href={withBase('news/')}>
+              開発ログを見る <span class="hero-detail-arrow">→</span>
+            </a>
+            <a
+              class="link-sub"
               href={EXTERNAL_LINKS.cien}
               target="_blank"
               rel="noopener noreferrer"
               data-ga-event="cien_click"
               data-ga-location="dual_hero_upcoming"
             >
-              Ci-en でフォロー ↗
+              制作裏話は Ci-en で ↗
             </a>
           </div>
-
-          <a class="hero-banner-detail-link" href={withBase('news/')}>
-            開発ログを見る <span class="hero-detail-arrow">→</span>
-          </a>
         </div>
       ) : (
         /* 右: 発売済みのもう1作品 */

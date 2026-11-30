@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { withBase } from '../utils/withBase';
-import { animDelay, ANIM_STAGGER } from '../utils/constants';
+import { animDelay, ANIM_STAGGER, EXTERNAL_LINKS, X_HANDLE } from '../utils/constants';
 ---
 
 <BaseLayout title="FAQ" description="よくある質問。">
@@ -121,7 +121,15 @@ import { animDelay, ANIM_STAGGER } from '../utils/constants';
           <div class="faq-answer" id="faq-answer-9">
             <div class="faq-answer-inner">
               <p>
-                リリース後のバグ修正・品質改善は随時行います。大型アップデートや次回作の情報は本サイトか、主にCi-enにてお知らせします。
+                リリース後のバグ修正・品質改善は随時行います。大型アップデートや次回作の情報は本サイトと<a
+                  href={EXTERNAL_LINKS.x}
+                  target="_blank"
+                  rel="noopener noreferrer">公式X（@{X_HANDLE}）</a
+                >でいち早くお知らせします。制作の裏話は<a
+                  href={EXTERNAL_LINKS.cien}
+                  target="_blank"
+                  rel="noopener noreferrer">Ci-en</a
+                >でも発信しています。
               </p>
             </div>
           </div>

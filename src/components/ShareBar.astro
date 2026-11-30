@@ -1,29 +1,76 @@
 ---
+import { X_HANDLE } from '../utils/constants';
+
 interface Props {
   url: string;
   title: string;
 }
 const { url, title } = Astro.props;
+// via: 投稿末尾に「@dawuguangjing より」を付与 / related: 投稿後にフォロー候補として提示
+const tweetUrl =
+  'https://x.com/intent/tweet?' +
+  new URLSearchParams({ url, text: title, via: X_HANDLE, related: X_HANDLE }).toString();
 ---
 
 <div class="share-bar">
   <span class="share-bar-label">シェア</span>
   <a
     class="share-btn"
-    href={`https://x.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`}
+    href={tweetUrl}
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Xでシェア"
   >
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.843L1.254 2.25H8.08l4.261 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+      ><path
+        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.843L1.254 2.25H8.08l4.261 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+      ></path></svg
+    >
     X でシェア
   </a>
   <button class="share-btn" data-copy-url={url} aria-label="URLをコピー">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    <svg
+      width="13"
+      height="13"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      ><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path
+        d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg
+    >
     URLをコピー
   </button>
-  <button class="share-btn share-btn--native" data-share-native data-share-url={url} data-share-title={title} aria-label="シェアする" hidden>
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+  <button
+    class="share-btn share-btn--native"
+    data-share-native
+    data-share-url={url}
+    data-share-title={title}
+    aria-label="シェアする"
+    hidden
+  >
+    <svg
+      width="13"
+      height="13"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      ><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle
+        cx="18"
+        cy="19"
+        r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line
+        x1="15.41"
+        y1="6.51"
+        x2="8.59"
+        y2="10.49"></line></svg
+    >
     シェア
   </button>
 </div>

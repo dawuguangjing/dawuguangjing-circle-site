@@ -14,10 +14,13 @@ export const HOME_NEWS_LIMIT = 8;
 /** トップページに表示するギャラリー件数 */
 export const HOME_GALLERY_LIMIT = 16;
 
+/** 公式X（旧Twitter）のユーザー名（@なし） */
+export const X_HANDLE = 'dawuguangjing';
+
 /** 外部リンク */
 export const EXTERNAL_LINKS = {
-  cien: 'https://ci-en.dlsite.com/creator/35269',
-  x: 'https://x.com/dawuguangjing'
+  x: `https://x.com/${X_HANDLE}`,
+  cien: 'https://ci-en.dlsite.com/creator/35269'
 } as const;
 
 /** スクロールアニメーション: 最初の要素の遅延 (s) */

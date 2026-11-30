@@ -1,7 +1,8 @@
 ---
 import { withBase } from '../utils/withBase';
 import { footerNav } from '../utils/navigation';
-import { CIRCLE_NAME, EXTERNAL_LINKS } from '../utils/constants';
+import { CIRCLE_NAME, EXTERNAL_LINKS, X_HANDLE } from '../utils/constants';
+import XIcon from './XIcon.astro';
 
 const year = new Date().getFullYear();
 ---
@@ -14,11 +15,23 @@ const year = new Date().getFullYear();
         <p class="footer-desc">同人ゲームサークル公式サイト</p>
         <div class="footer-follow">
           <a
+            class="footer-follow-btn footer-follow-btn--x"
+            href={EXTERNAL_LINKS.x}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ga-event="x_follow_click"
+            data-ga-location="footer"
+          >
+            <XIcon size={14} />
+            <span>@{X_HANDLE} をフォロー</span>
+          </a>
+          <a
             class="footer-follow-btn footer-follow-btn--cien"
             href={EXTERNAL_LINKS.cien}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Ci-en でフォロー"
+            data-ga-event="cien_click"
+            data-ga-location="footer"
           >
             <svg
               width="16"
@@ -34,7 +47,7 @@ const year = new Date().getFullYear();
               ></path><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path
                 d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg
             >
-            <span>Ci-en でフォロー</span>
+            <span>Ci-en</span>
           </a>
         </div>
       </div>

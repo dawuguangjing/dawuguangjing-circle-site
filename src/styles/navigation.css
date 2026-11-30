@@ -330,6 +330,32 @@ a.announcement-bar-text:hover {
   margin-left: 4px;
 }
 
+/* ── Header X link ── */
+.header-x-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border-radius: 50%;
+  color: var(--ink-bright);
+  flex-shrink: 0;
+  transition: background var(--dur-quick) ease;
+}
+.header-x-link:hover {
+  background: var(--color-toggle-hover);
+  color: var(--ink-bright);
+}
+html[data-theme='dark'] .header-x-link:hover {
+  background: var(--color-toggle-hover-dark);
+}
+/* 極小幅ではロゴと重なるため非表示（フッター・各ページの導線で補う） */
+@media (max-width: 359px) {
+  .header-x-link {
+    display: none;
+  }
+}
+
 /* ── Mobile Menu Toggle ── */
 .mobile-menu-toggle {
   display: none;
@@ -440,6 +466,18 @@ a.announcement-bar-text:hover {
   border-color: var(--footer-btn-hover-border);
   color: var(--footer-text-bright);
   background: var(--footer-btn-hover-bg);
+}
+/* X は塗りで主導線、Ci-en はアウトラインで補助 */
+.footer-follow-btn--x {
+  background: var(--footer-text-bright);
+  border-color: var(--footer-text-bright);
+  color: #000;
+  font-weight: 600;
+}
+.footer-follow-btn--x:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #000;
 }
 .footer-follow-btn--cien:hover {
   border-color: var(--accent);

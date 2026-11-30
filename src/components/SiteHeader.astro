@@ -2,6 +2,8 @@
 import { withBase } from '../utils/withBase';
 import { mainNav } from '../utils/navigation';
 import DarkModeToggle from './DarkModeToggle.astro';
+import XIcon from './XIcon.astro';
+import { EXTERNAL_LINKS, X_HANDLE } from '../utils/constants';
 
 const currentPath = Astro.url.pathname;
 const basePath = import.meta.env.BASE_URL;
@@ -56,6 +58,18 @@ const logoChars: { char: string; class?: string }[] = [
       }
     </nav>
     <div class="header-right">
+      <a
+        class="header-x-link"
+        href={EXTERNAL_LINKS.x}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`公式X（@${X_HANDLE}）を開く`}
+        title={`公式X @${X_HANDLE}`}
+        data-ga-event="x_follow_click"
+        data-ga-location="header"
+      >
+        <XIcon size={18} />
+      </a>
       <DarkModeToggle />
       <button class="mobile-menu-toggle" aria-label="メニューを開く" aria-expanded="false">
         <span class="hamburger-line"></span>

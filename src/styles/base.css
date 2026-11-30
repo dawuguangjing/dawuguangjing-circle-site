@@ -307,6 +307,34 @@ button {
   box-shadow: var(--shadow-cien-hover);
 }
 
+/* 公式Xフォロー（サイトの主要なフォロー導線） */
+.button--x {
+  background: var(--x-bg);
+  color: var(--x-fg);
+  box-shadow: var(--shadow-cien);
+}
+.button--x:hover {
+  background: var(--x-bg-hover);
+  color: var(--x-fg);
+  box-shadow: var(--shadow-cien-hover);
+}
+.button--x svg {
+  flex-shrink: 0;
+}
+
+/* 補助リンク（主CTAの下に添える控えめなテキストリンク。例: Ci-en） */
+.link-sub {
+  font-size: var(--fs-sm);
+  color: var(--ink-dim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 4px 0;
+  transition: color var(--dur-quick) ease;
+}
+.link-sub:hover {
+  color: var(--accent);
+}
+
 /* ── Line-clamp utilities ── */
 .line-clamp-2,
 .line-clamp-3 {

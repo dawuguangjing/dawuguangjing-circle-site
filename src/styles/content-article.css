@@ -295,6 +295,14 @@
   border-top: 1px solid var(--stroke);
 }
 
+.article-follow {
+  margin: 24px 0 16px;
+}
+
+.sidebar-coming-soon .link-sub {
+  align-self: center;
+}
+
 .sidebar-coming-soon {
   display: flex;
   flex-direction: column;

@@ -11,6 +11,7 @@ import { getSortedWorks, buildPrevNext, getCharactersByWork } from '../../utils/
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import StoreSidebar from '../../components/StoreSidebar.astro';
 import ArticlePagination from '../../components/ArticlePagination.astro';
+import XIcon from '../../components/XIcon.astro';
 import FabPurchase from '../../components/FabPurchase.astro';
 import EarlyAccessDownload from '../../components/EarlyAccessDownload.astro';
 
@@ -179,6 +180,7 @@ const { purchase: platformLinks, trial: trialLinks } = getStoreLinks(data);
           location="work_sidebar"
           shareUrl={Astro.url.href}
           shareTitle={data.title}
+          follow={platformLinks.length > 0}
         >
           <Fragment slot="before-purchase">
             {
@@ -200,17 +202,31 @@ const { purchase: platformLinks, trial: trialLinks } = getStoreLinks(data);
             {
               platformLinks.length === 0 && (
                 <div class="sidebar-coming-soon">
-                  <p class="sidebar-small">販売情報は後日公開予定</p>
+                  <p class="sidebar-small">
+                    販売情報は後日公開予定。発売の告知は公式Xでお知らせします。
+                  </p>
                   <a
-                    class="button button--cien button--block"
-                    href={EXTERNAL_LINKS.cien}
+                    class="button button--x button--block"
+                    href={EXTERNAL_LINKS.x}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-ga-event="x_follow_click"
+                    data-ga-location="work_sidebar_coming_soon"
                   >
-                    Ci-en で進捗を見る →
+                    <XIcon size={16} />X で発売告知を受け取る
                   </a>
                   <a class="button button--cien button--block" href={withBase('news/')}>
                     開発ログを見る →
+                  </a>
+                  <a
+                    class="link-sub"
+                    href={EXTERNAL_LINKS.cien}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-ga-event="cien_click"
+                    data-ga-location="work_sidebar_coming_soon"
+                  >
+                    制作裏話は Ci-en で ↗
                   </a>
                 </div>
               )

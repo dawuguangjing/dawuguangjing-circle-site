@@ -9,9 +9,12 @@
  *   before-trial  — 体験版ボタンの前（ギャラリーの情報テーブルなど）
  *   after-purchase — 購入ボタンの後（作品の仕様テーブル・対応環境など）
  *   after-chars    — キャラクターの後（ギャラリーの関連作品など）
+ *
+ * follow=true（既定）でシェアの直前に公式Xのフォロー導線を表示する。
  */
 import StoreButtonGroup from './StoreButtonGroup.astro';
 import ShareBar from './ShareBar.astro';
+import FollowX from './FollowX.astro';
 import { withBase } from '../utils/withBase';
 import type { StoreLink } from '../utils/types';
 
@@ -31,6 +34,8 @@ interface Props {
   shareUrl?: string;
   shareTitle?: string;
   animDelay?: string;
+  /** 公式Xのフォロー導線を表示するか（ページ側で別途出す場合は false） */
+  follow?: boolean;
 }
 
 const {
@@ -42,7 +47,8 @@ const {
   location,
   shareUrl,
   shareTitle,
-  animDelay = '0.2s'
+  animDelay = '0.2s',
+  follow = true
 } = Astro.props;
 ---
 
@@ -106,6 +112,8 @@ const {
   }
 
   <slot name="after-chars" />
+
+  {follow && <FollowX variant="compact" heading="最新情報は公式Xで" location={location} />}
 
   {shareUrl && shareTitle && <ShareBar url={shareUrl} title={shareTitle} />}
 </div>

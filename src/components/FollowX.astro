@@ -1,0 +1,171 @@
+---
+/**
+ * FollowX — 公式X（@dawuguangjing）へのフォロー導線。Ci-en は補助リンクとして添える。
+ *
+ * variant:
+ *   card    — トップページ・記事末尾用（アイコン＋見出し＋説明＋ボタン）
+ *   compact — サイドバー用（見出し＋全幅ボタン）
+ *
+ * クリックは GA4 で x_follow_click / cien_click として計測（click_location = location）。
+ */
+import { EXTERNAL_LINKS, X_HANDLE } from '../utils/constants';
+import XIcon from './XIcon.astro';
+
+interface Props {
+  /** GA4 の click_location */
+  location: string;
+  variant?: 'card' | 'compact';
+  heading?: string;
+  text?: string;
+  /** Ci-en への補助リンクを出すか */
+  showCien?: boolean;
+}
+
+const {
+  location,
+  variant = 'card',
+  heading = '最新情報は公式Xで発信中',
+  text = '新作の告知や開発の進捗をいち早くお届けします。',
+  showCien = true
+} = Astro.props;
+---
+
+{
+  variant === 'card' ? (
+    <aside class="follow-x" aria-label="公式Xのフォロー案内">
+      <div class="follow-x-icon" aria-hidden="true">
+        <XIcon size={22} />
+      </div>
+      <div class="follow-x-body">
+        <p class="follow-x-heading">{heading}</p>
+        <p class="follow-x-text">{text}</p>
+      </div>
+      <div class="follow-x-actions">
+        <a
+          class="button button--x"
+          href={EXTERNAL_LINKS.x}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-ga-event="x_follow_click"
+          data-ga-location={location}
+        >
+          <XIcon size={16} />@{X_HANDLE} をフォロー
+        </a>
+        {showCien && (
+          <a
+            class="link-sub"
+            href={EXTERNAL_LINKS.cien}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ga-event="cien_click"
+            data-ga-location={location}
+          >
+            制作裏話は Ci-en で ↗
+          </a>
+        )}
+      </div>
+    </aside>
+  ) : (
+    <div class="follow-x-compact">
+      {heading && <h3>{heading}</h3>}
+      <a
+        class="button button--x button--block"
+        href={EXTERNAL_LINKS.x}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-ga-event="x_follow_click"
+        data-ga-location={location}
+      >
+        <XIcon size={16} />@{X_HANDLE} をフォロー
+      </a>
+      {showCien && (
+        <a
+          class="link-sub"
+          href={EXTERNAL_LINKS.cien}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-ga-event="cien_click"
+          data-ga-location={location}
+        >
+          制作裏話は Ci-en で ↗
+        </a>
+      )}
+    </div>
+  )
+}
+
+<style>
+  .follow-x {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px 20px;
+    padding: 20px 24px;
+    background: var(--panel);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+
+  .follow-x-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--x-bg);
+    color: var(--x-fg);
+  }
+
+  .follow-x-body {
+    min-width: 0;
+  }
+
+  .follow-x-heading {
+    margin: 0 0 2px;
+    font-size: var(--fs-body-lg);
+    font-weight: 700;
+    color: var(--ink-bright);
+  }
+
+  .follow-x-text {
+    margin: 0;
+    font-size: var(--fs-ui);
+    color: var(--ink-dim);
+    line-height: 1.6;
+  }
+
+  .follow-x-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .follow-x-compact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .follow-x-compact h3 {
+    align-self: stretch;
+  }
+
+  @media (max-width: 640px) {
+    .follow-x {
+      grid-template-columns: auto 1fr;
+      padding: 18px 16px;
+    }
+
+    .follow-x-actions {
+      grid-column: 1 / -1;
+    }
+
+    .follow-x-actions .button {
+      width: 100%;
+    }
+  }
+</style>

@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { withBase } from '../utils/withBase';
-import { animDelay, ANIM_STAGGER, EXTERNAL_LINKS, CIRCLE_NAME } from '../utils/constants';
+import { animDelay, ANIM_STAGGER, EXTERNAL_LINKS, CIRCLE_NAME, X_HANDLE } from '../utils/constants';
+import XIcon from '../components/XIcon.astro';
 
 // 外部サイト貼り付け用は常に本番の絶対URLにする
 const SITE_URL = new URL(withBase(''), Astro.site ?? 'https://www.dawuguangjing.com/').href;
@@ -49,9 +50,32 @@ const bannerCode = `<a href="${SITE_URL}" target="_blank" rel="noopener"><img sr
           class="external-link-card"
           data-anim
           style={`--anim-delay: ${animDelay(0)}`}
+          href={EXTERNAL_LINKS.x}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-ga-event="x_follow_click"
+          data-ga-location="about"
+        >
+          <div class="external-link-icon external-link-icon--x">
+            <XIcon size={22} />
+          </div>
+          <div class="external-link-body">
+            <span class="external-link-name">X（旧Twitter） @{X_HANDLE}</span>
+            <span class="external-link-desc"
+              >新作の告知・開発の進捗など最新情報を発信しています</span
+            >
+          </div>
+          <span class="external-link-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+        <a
+          class="external-link-card"
+          data-anim
+          style={`--anim-delay: ${animDelay(1)}`}
           href={EXTERNAL_LINKS.cien}
           target="_blank"
           rel="noopener noreferrer"
+          data-ga-event="cien_click"
+          data-ga-location="about"
         >
           <div class="external-link-icon">
             <svg
@@ -110,6 +134,10 @@ const bannerCode = `<a href="${SITE_URL}" target="_blank" rel="noopener"><img sr
 </BaseLayout>
 
 <style>
+  .external-link-icon--x {
+    background: var(--x-bg);
+    color: var(--x-fg);
+  }
   .link-banner-preview {
     display: inline-block;
     margin: 0.75rem 0 0.25rem;

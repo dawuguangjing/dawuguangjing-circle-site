@@ -1,4 +1,4 @@
-import { CIRCLE_NAME, SITE_NAME } from './constants';
+import { CIRCLE_NAME, SITE_NAME, EXTERNAL_LINKS } from './constants';
 
 const author = { '@type': 'Organization' as const, name: CIRCLE_NAME };
 const toISODate = (d: Date) => d.toISOString().split('T')[0];
@@ -11,7 +11,9 @@ export function buildOrgSchema(siteUrl?: string) {
     name: CIRCLE_NAME,
     alternateName: 'だうぐあんぐじんぐ',
     url: siteUrl,
-    description: '同人ゲームサークル公式サイト'
+    description: '同人ゲームサークル公式サイト',
+    // 公式アカウントとの紐付け（検索エンジンのナレッジパネル等で参照される）
+    sameAs: [EXTERNAL_LINKS.x, EXTERNAL_LINKS.cien]
   };
 }
 

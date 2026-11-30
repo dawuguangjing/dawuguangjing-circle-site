@@ -9,6 +9,7 @@ import { buildArticleSchema } from '../../utils/schema';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import ScrollProgress from '../../components/ScrollProgress.astro';
 import ShareBar from '../../components/ShareBar.astro';
+import FollowX from '../../components/FollowX.astro';
 import ArticlePagination from '../../components/ArticlePagination.astro';
 
 export async function getStaticPaths() {
@@ -77,6 +78,12 @@ const readMin = Math.max(1, Math.round(entry.body.replace(/\s+/g, '').length / 5
               )
             }
           </article>
+          <div class="article-follow">
+            <FollowX
+              location="news_article"
+              text="開発ログの更新や新作の告知は、公式Xでいち早くお知らせしています。"
+            />
+          </div>
           <ShareBar url={Astro.url.href} title={data.title} />
           <div class="back-link">
             <a

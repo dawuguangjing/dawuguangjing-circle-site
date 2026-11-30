@@ -1,5 +1,5 @@
 ---
-import { SITE_NAME, SITE_DESCRIPTION } from '../utils/constants';
+import { SITE_NAME, SITE_DESCRIPTION, X_HANDLE } from '../utils/constants';
 import { buildOrgSchema } from '../utils/schema';
 import { withBase } from '../utils/withBase';
 
@@ -49,6 +49,8 @@ const orgSchema = buildOrgSchema(Astro.site?.toString());
 <meta property="og:site_name" content={SITE_NAME} />
 {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content={`@${X_HANDLE}`} />
+<meta name="twitter:creator" content={`@${X_HANDLE}`} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
